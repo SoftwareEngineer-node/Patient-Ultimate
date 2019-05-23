@@ -1,3 +1,4 @@
+
 import requests
 from pprint import pprint
 import json
@@ -13,6 +14,7 @@ def load_hospitals(url):
     #url = "https://data.medicare.gov/resource/ukfj-tt6v.json" + "?$$app_token=" + os.environ['SOCRATA_API_KEY'] + "?state=MD"
     r = requests.get(url)
 
+    #import pdb; pdb.set_trace()
     #Return list of dicts. Each dict represents a measure at a single hospital
     cms_list = r.json()
     for i in range(len(cms_list)):
@@ -22,6 +24,16 @@ def load_hospitals(url):
         # for index, d in enunerate(cms_list):
         hospital_id = d['provider_id']
         name = d['hospital_name']
+        #This hospital is incorrectly formatted in the  API, manually fixing
+        if name in ["UNIV OF MD REHABILITATION &  ORTHOPAEDIC INSTITUTE"]:
+            name = "UNIV OF MD REHABILITATION & ORTHOPAEDIC INSTITUTE"
+        if name in ["UNIVERSITY OF MD BALTO WASHINGTON  MEDICAL CENTER"]:
+            name = "UNIVERSITY OF MD BALTO WASHINGTON MEDICAL CENTER"
+        if name in ["UNIVERSITY OF MD CHARLES REGIONAL  MEDICAL CENTER"]:
+            name = "UNIVERSITY OF MD CHARLES REGIONAL MEDICAL CENTER"
+        if name in ["DOCTORS'  COMMUNITY HOSPITAL"]:
+            name = "DOCTORS' COMMUNITY HOSPITAL"
+        
         address = d['address']
         city = d['city']
         state = d['state']
